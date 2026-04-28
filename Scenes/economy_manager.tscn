@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cdionbcm6abuv"]
+
+[ext_resource type="Script" uid="uid://oauqw8kfw7u7" path="res://Scripts/economy_manager.gd" id="1_4c7hj"]
+
+[node name="EconomyManager" type="Node"]
+script = ExtResource("1_4c7hj")

@@ -7,8 +7,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xn38w"]
 size = Vector2(140, 140)
 
-[node name="MainBase" type="Area2D"]
+[node name="MainBase" type="Area2D" node_paths=PackedStringArray("health_component")]
 script = ExtResource("1_wqhd2")
+health_component = NodePath("Health_component")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_x84lc")

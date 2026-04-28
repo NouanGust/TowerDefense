@@ -7,7 +7,7 @@ extends Area2D
 @export var projectile_scene: PackedScene
 
 
-@onready var weapon_sprite: Sprite2D = $WeaponSprite
+@onready var weapon_sprite: AnimatedSprite2D = $WeaponSprite
 @onready var shoot_point: Marker2D = $WeaponSprite/ShootPoint
 @onready var fire_timer: Timer = $FireTimer
 
@@ -16,11 +16,14 @@ var current_target: Area2D
 
 
 func _ready() -> void:
+	fire_timer.wait_time = fire_rate
+
+
+func _physics_process(delta: float) -> void:
 	_update_target()
 	
 	if current_target:
 		weapon_sprite.look_at(current_target.global_position)
-
 
 func _update_target():
 	enemies_in_range = enemies_in_range.filter(func(enemy): return is_instance_valid(enemy))
@@ -43,6 +46,8 @@ func _shoot() -> void:
 	proj_instance.global_position = shoot_point.global_position
 	proj_instance.target = current_target
 	proj_instance.damage = damage
+	
+	weapon_sprite.animation = "Attack"
 	
 	get_tree().current_scene.add_child(proj_instance)
 	

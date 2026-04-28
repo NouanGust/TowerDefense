@@ -13,6 +13,8 @@ signal reached_base(damage_amount: int)
 @export_category("Components")
 @export var healt_component: Health_component
 
+@onready var animated_sprites: AnimatedSprite2D = $AnimatedSprite2D
+
 
 var path_follow: PathFollow2D
 
@@ -44,6 +46,8 @@ func take_damage(amount: int) -> void:
 func _on_died() -> void:
 	if is_dead: return 
 	is_dead = true
+	animated_sprites.animation = "Death"
+	await animated_sprites.animation_finished
 	defeated.emit(reward)
 	_cleanup()
 	

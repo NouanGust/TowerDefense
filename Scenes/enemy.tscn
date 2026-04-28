@@ -1,24 +1,133 @@
-[gd_scene load_steps=5 format=3 uid="uid://d0mwub0aku41v"]
+[gd_scene load_steps=21 format=3 uid="uid://d0mwub0aku41v"]
 
 [ext_resource type="Script" uid="uid://d1uf4hdhsjdtr" path="res://Scripts/enemy.gd" id="1_afpow"]
-[ext_resource type="Texture2D" uid="uid://c70ei38jnjf85" path="res://icon.svg" id="2_287tu"]
+[ext_resource type="Texture2D" uid="uid://bblwhoru6h08o" path="res://Art/Enemies/D_Death.png" id="3_287tu"]
 [ext_resource type="Script" uid="uid://bssm67nvjn4ox" path="res://Scripts/health_component.gd" id="3_0830c"]
+[ext_resource type="Texture2D" uid="uid://bey2x2ssefova" path="res://Art/Enemies/D_Walk.png" id="3_afpow"]
+[ext_resource type="Shader" uid="uid://bymrmup8wuby1" path="res://Shaders/2D_shadow.gdshader" id="3_ghaa6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ghaa6"]
-radius = 91.02197
+radius = 14.142136
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1dp5w"]
+shader = ExtResource("3_ghaa6")
+shader_parameter/shadow_color = Color(0, 0, 0, 0.5)
+shader_parameter/height = 0.5
+shader_parameter/skew = 0.03300009656750014
+shader_parameter/offset = Vector2(0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_po0sg"]
+atlas = ExtResource("3_287tu")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_haro7"]
+atlas = ExtResource("3_287tu")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56vhr"]
+atlas = ExtResource("3_287tu")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ta2yt"]
+atlas = ExtResource("3_287tu")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4x7e"]
+atlas = ExtResource("3_287tu")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vt4ob"]
+atlas = ExtResource("3_287tu")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_287tu"]
+atlas = ExtResource("3_afpow")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0830c"]
+atlas = ExtResource("3_afpow")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghaa6"]
+atlas = ExtResource("3_afpow")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dp5w"]
+atlas = ExtResource("3_afpow")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_auwsv"]
+atlas = ExtResource("3_afpow")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8uf12"]
+atlas = ExtResource("3_afpow")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_po0sg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_po0sg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_haro7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56vhr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ta2yt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4x7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vt4ob")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_287tu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0830c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghaa6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dp5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_auwsv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8uf12")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
 
 [node name="Enemy" type="Area2D" node_paths=PackedStringArray("healt_component")]
 z_index = 2
 script = ExtResource("1_afpow")
+speed = 80.0
 healt_component = NodePath("Health_component")
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(1, 0, 0, 1)
-texture = ExtResource("2_287tu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_ghaa6")
 
 [node name="Health_component" type="Node" parent="."]
 script = ExtResource("3_0830c")
+max_health = 20
 metadata/_custom_type_script = "uid://bssm67nvjn4ox"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_1dp5w")
+sprite_frames = SubResource("SpriteFrames_po0sg")
+autoplay = "default"

@@ -14,6 +14,8 @@ signal game_won()
 
 @export var enemies_per_wave: Array[int] = [5, 10, 15]
 
+@export var economy_manager: EconomyManager
+
 var current_wave_index: int = 0
 var enemies_left_to_spawn: int = 0
 var active_enemies_on_map: int = 0
@@ -76,6 +78,8 @@ func _spawn_single_enemy() -> void:
 		
 		enemy.defeated.connect(_on_enemy_removed_from_map.unbind(1))
 		enemy.reached_base.connect(_on_enemy_removed_from_map.unbind(1))
+		if economy_manager:
+			enemy.defeated.connect(economy_manager.add_coins)
 	else:
 		push_error("[WaveManager] FALHA: O LevelManager não conseguiu criar o inimigo!")
 	

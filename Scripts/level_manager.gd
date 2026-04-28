@@ -9,13 +9,14 @@ extends Node2D
 @export_category("Prefabs")
 @export var enemy_scene: PackedScene
 
+var occupied_cells: Array[Vector2i] = []
+
 
 
 func _ready() -> void:
 	if not grid_layer or not enemy_route:
 		push_warning("[Level Manager] Sem mapa e Sem inimigos")
 		
-
 
 
 func _process(delta: float) -> void:
@@ -29,17 +30,25 @@ func is_spot_buildable(mouse_global_pos: Vector2) -> bool:
 	
 	var tile_data := grid_layer.get_cell_tile_data(map_pos)
 	
-	if tile_data:
-		return tile_data.get_custom_data("buildable")
+	if tile_data and tile_data.get_custom_data("buildable"):
+		return not occupied_cells.has(map_pos)
 	
 	return false
+
+func ocuppy_spot(mouse_global_pos: Vector2) -> void:
+	var local_pos = grid_layer.to_local(mouse_global_pos)
+	var map_pos = grid_layer.local_to_map(local_pos)
 	
+	if not occupied_cells.has(map_pos):
+		occupied_cells.append(map_pos)
+
 
 func get_snapped_position(mouse_global_pos: Vector2) -> Vector2:
 	var local_pos := grid_layer.to_local(mouse_global_pos)
 	var map_pos := grid_layer.local_to_map(local_pos)
 	return grid_layer.to_global(grid_layer.map_to_local(map_pos))
-	
+
+
 func spawn_enemy() -> Enemy:
 	if not enemy_route or not enemy_scene: return
 	
@@ -52,7 +61,6 @@ func spawn_enemy() -> Enemy:
 	path_follow.add_child(enemy_instance)
 	enemy_route.add_child(path_follow)
 	enemy_instance.reached_base.connect(_on_enemy_recahed_base)
-	print("[LevelManager] Inimigo instanciado com sucesso no mapa!")
 	return enemy_instance
 
 

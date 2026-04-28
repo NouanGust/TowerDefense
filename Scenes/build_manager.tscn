@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhbag4dpk634e"]
+
+[ext_resource type="Script" uid="uid://djv51yjiy2prl" path="res://Scripts/build_manager.gd" id="1_uqmes"]
+[ext_resource type="Texture2D" uid="uid://dhx8gesqyse3w" path="res://Art/Towers/Idle.png" id="2_uqmes"]
+
+[node name="BuildManager" type="Node2D"]
+script = ExtResource("1_uqmes")
+
+[node name="GhostSprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_uqmes")
