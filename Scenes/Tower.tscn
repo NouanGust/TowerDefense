@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://c4vj7q1j7xc0s"]
+
+[ext_resource type="Texture2D" uid="uid://c70ei38jnjf85" path="res://icon.svg" id="1_4yjk7"]
+[ext_resource type="Script" uid="uid://d2c2diqm42ulo" path="res://Scripts/tower.gd" id="1_tpt2e"]
+[ext_resource type="Texture2D" uid="uid://c1phb2uqp8iap" path="res://Art/9.png" id="2_tpt2e"]
+[ext_resource type="PackedScene" uid="uid://c0rchv86fxohn" path="res://Scenes/projectile.tscn" id="2_xyfrd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xyfrd"]
+radius = 352.0
+
+[node name="Tower" type="Area2D"]
+script = ExtResource("1_tpt2e")
+projectile_scene = ExtResource("2_xyfrd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.16470589, 0.25490198, 0.90588236, 1)
+texture = ExtResource("1_4yjk7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_xyfrd")
+debug_color = Color(0, 0.6, 0.69803923, 0.16078432)
+
+[node name="WeaponSprite" type="Sprite2D" parent="."]
+position = Vector2(63, -1)
+texture = ExtResource("2_tpt2e")
+
+[node name="ShootPoint" type="Marker2D" parent="WeaponSprite"]
+position = Vector2(1, 0)
+
+[node name="FireTimer" type="Timer" parent="."]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="timeout" from="FireTimer" to="." method="_on_fire_timer_timeout"]

@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://d0mwub0aku41v"]
+
+[ext_resource type="Script" uid="uid://d1uf4hdhsjdtr" path="res://Scripts/enemy.gd" id="1_afpow"]
+[ext_resource type="Texture2D" uid="uid://c70ei38jnjf85" path="res://icon.svg" id="2_287tu"]
+[ext_resource type="Script" uid="uid://bssm67nvjn4ox" path="res://Scripts/health_component.gd" id="3_0830c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ghaa6"]
+radius = 91.02197
+
+[node name="Enemy" type="Area2D" node_paths=PackedStringArray("healt_component")]
+z_index = 2
+script = ExtResource("1_afpow")
+healt_component = NodePath("Health_component")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 0, 1)
+texture = ExtResource("2_287tu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ghaa6")
+
+[node name="Health_component" type="Node" parent="."]
+script = ExtResource("3_0830c")
+metadata/_custom_type_script = "uid://bssm67nvjn4ox"

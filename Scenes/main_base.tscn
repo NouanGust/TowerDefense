@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://btohtjiq4sihs"]
+
+[ext_resource type="Script" uid="uid://bgmvo56ar17dc" path="res://Scripts/main_base.gd" id="1_wqhd2"]
+[ext_resource type="Texture2D" uid="uid://c70ei38jnjf85" path="res://icon.svg" id="2_x84lc"]
+[ext_resource type="Script" uid="uid://bssm67nvjn4ox" path="res://Scripts/health_component.gd" id="3_yb2by"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xn38w"]
+size = Vector2(140, 140)
+
+[node name="MainBase" type="Area2D"]
+script = ExtResource("1_wqhd2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_x84lc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_xn38w")
+debug_color = Color(0.36862746, 0.6117647, 0.24313726, 0.19607843)
+
+[node name="Health_component" type="Node" parent="."]
+script = ExtResource("3_yb2by")
+metadata/_custom_type_script = "uid://bssm67nvjn4ox"
